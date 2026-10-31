@@ -715,15 +715,8 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-[#071826]">
-            <img
-              src={withBasePath('/hero.jpg')}
-              alt="Kapalı kasa nakliye kamyonu"
-              width={480}
-              height={270}
-              loading="lazy"
-              className="aspect-video w-full object-cover"
-            />
+          <figure className="aspect-video overflow-hidden rounded-2xl border border-slate-200 bg-[#071826]">
+            <MovingPhoto kind="packing" sizes="(min-width: 768px) 240px, 100vw" />
           </figure>
         </div>
       </section>
