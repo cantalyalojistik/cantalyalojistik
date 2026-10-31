@@ -38,6 +38,9 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://cantalyalojistik.com
 
+      - name: Marka ayrimini ve baglantilari dogrula
+        run: node scripts/check-static-site.mjs
+
       - name: Pages'i hazirla
         uses: actions/configure-pages@v5
 

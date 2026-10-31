@@ -52,14 +52,10 @@ const localServices = [
   },
 ];
 
-const otherServices = [
-  ['Türkiye geneli parça eşya taşıma', '/parca-esya-tasima'],
-  ['Paletli yük taşıma', '/paletli-yuk-tasima'],
-  ['Parsiyel nakliye', '/parsiyel-nakliye'],
-  ['Ambar nakliye', '/ambar-nakliye'],
-  ['Şehirler arası nakliye', '/sehirler-arasi-nakliye'],
-  ['Ticari yük taşıma', '/ticari-yuk-tasima'],
-  ['Antalya nakliye hizmetleri', '/antalya-nakliye'],
+const movingServiceLinks = [
+  ['Evden eve nakliyat', '/evden-eve-nakliyat'],
+  ['Antalya parça eşya taşıma', '/antalya-parca-esya-tasima'],
+  ['Asansörlü evden eve nakliyat', '/asansorlu-evden-eve-nakliyat'],
 ];
 
 const districts = [
@@ -696,16 +692,18 @@ export default function Home() {
       <section id="diger-hizmetler" className="py-12 sm:py-16">
         <div className="site-shell grid gap-7 md:grid-cols-[1fr_240px] md:items-center">
           <div>
-            <p className="eyebrow">Diğer nakliye ve lojistik hizmetleri</p>
+            <p className="eyebrow">Eviniz ve eşyalarınız için taşıma hizmetleri</p>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight">
-              Şehirler arası ve ticari taşıma da devam ediyor.
+              Birkaç parça eşyadan evinizin tamamına.
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
-              Türkiye geneli parça eşya, ambar, parsiyel ve paletli yük
-              talepleriniz için ilgili hizmet sayfasından bilgi alabilirsiniz.
+              Antalya şehir içi parça eşya taşıma, şehir içi ve şehirler arası
+              evden eve nakliyat için hizmetlerimizi inceleyin. Ambalajlama,
+              mobilya sökme-kurma ve uygun binalarda asansörlü taşıma ihtiyacınızı
+              ücretsiz keşifle birlikte planlayalım.
             </p>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">
-              {otherServices.map(([title, href]) => (
+              {movingServiceLinks.map(([title, href]) => (
                 <a
                   key={href}
                   href={withBasePath(href)}
@@ -791,7 +789,7 @@ export default function Home() {
               {phoneDisplay}
             </a>
             <a className="hover:text-orange-700" href="#diger-hizmetler">
-              Diğer hizmetler
+              Taşıma hizmetleri
             </a>
             <a
               className="hover:text-orange-700"

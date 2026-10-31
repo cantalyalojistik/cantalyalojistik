@@ -32,6 +32,12 @@ let linkCount = 0;
 const homeHtml = readFileSync(routeFile('/'), 'utf8');
 assert(homeHtml.includes('Antalya Şehir İçi ve Şehirler Arası'), 'Homepage must include intercity home moving');
 assert(homeHtml.includes('Profesyonel Evden Eve Nakliyat'), 'Homepage must include professional home moving');
+assert(homeHtml.includes('id="diger-hizmetler"'), 'Preserve the existing service-section anchor');
+assert(homeHtml.includes('Birkaç parça eşyadan evinizin tamamına.'), 'Homepage must focus on household moving');
+assert(!/Şehirler arası ve ticari taşıma da devam ediyor|Türkiye geneli parça eşya, ambar/.test(homeHtml), 'Commercial freight promotion belongs to Canlog, not the Cantalya homepage');
+for (const path of ['/ambar-nakliye', '/paletli-yuk-tasima', '/parsiyel-nakliye', '/ticari-yuk-tasima']) {
+  assert(!homeHtml.includes(`href="${path}"`), `Do not promote commercial freight from the Cantalya homepage: ${path}`);
+}
 for (const path of ['/', '/evden-eve-nakliyat', '/antalya-parca-esya-tasima', '/asansorlu-evden-eve-nakliyat']) {
   const html = readFileSync(routeFile(path), 'utf8');
   assert(html.includes('Aksu') && html.includes('Serik'), `Missing Antalya service examples ${path}`);
@@ -47,6 +53,7 @@ for (const file of readdirSync(root).filter((file) => file.endsWith('.html') && 
   assert(html.includes('name="description"'), `Missing description ${route}`);
   assert(html.includes(`rel="canonical" href="${origin}${route === '/' ? '/' : route}"`) || html.includes(`rel="canonical" href="${origin}${route === '/' ? '' : route}"`), `Wrong canonical ${route}`);
   assert(!html.includes('instagram.com/cantalyanakliyat'), `Wrong brand association ${route}`);
+  assert(!/cantalya-nakliyat\.pastel-globe-4596\.chatgpt\.site|canloglojistik\.com/i.test(html), `Cross-brand or retired-site URL ${route}`);
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
   for (const [, src] of html.matchAll(/<img\b[^>]*src="([^"]+)"/g)) {
     if (src.startsWith('/')) assert(existsSync(join(root, src.slice(1))), `Missing image ${route} -> ${src}`);
