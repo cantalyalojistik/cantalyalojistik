@@ -35,6 +35,7 @@ assert(homeHtml.includes('Profesyonel Evden Eve Nakliyat'), 'Homepage must inclu
 assert(homeHtml.includes('id="diger-hizmetler"'), 'Preserve the existing service-section anchor');
 assert(homeHtml.includes('Birkaç parça eşyadan evinizin tamamına.'), 'Homepage must focus on household moving');
 assert(!/<img\b[^>]*src="\/hero\.jpg"/.test(homeHtml), 'Do not reuse the old commercial-freight banner on the homepage');
+assert(homeHtml.includes(`property="og:image" content="${origin}/images/ambalajli-ev-esyalari-large.webp"`), 'Homepage share preview must use the household-moving image');
 assert(!/Şehirler arası ve ticari taşıma da devam ediyor|Türkiye geneli parça eşya, ambar/.test(homeHtml), 'Commercial freight promotion belongs to Canlog, not the Cantalya homepage');
 for (const path of ['/ambar-nakliye', '/paletli-yuk-tasima', '/parsiyel-nakliye', '/ticari-yuk-tasima']) {
   assert(!homeHtml.includes(`href="${path}"`), `Do not promote commercial freight from the Cantalya homepage: ${path}`);

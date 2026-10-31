@@ -31,10 +31,10 @@ export const metadata: Metadata = {
     url: siteUrl,
     images: [
       {
-        url: `${siteUrl}/og.png`,
-        width: 1600,
-        height: 900,
-        alt: 'Cantalya Nakliye & Lojistik',
+        url: `${siteUrl}/images/ambalajli-ev-esyalari-large.webp`,
+        width: 1440,
+        height: 960,
+        alt: 'Cantalya Nakliye & Lojistik — ambalajlı ev eşyası taşıma',
       },
     ],
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: 'Antalya Evden Eve Nakliyat | Cantalya Nakliye & Lojistik',
     description:
       'Antalya şehir içi ve şehirler arası evden eve nakliyat, parça eşya taşıma. Ücretsiz keşif, asansörlü taşıma ve hızlı teklif.',
-    images: [`${siteUrl}/og.png`],
+    images: [`${siteUrl}/images/ambalajli-ev-esyalari-large.webp`],
   },
   robots: {
     index: true,
