@@ -142,7 +142,7 @@ const structuredData = {
   url: siteUrl,
   slogan: 'Eşyalarınız Bizimle Güvende',
   image: [
-    siteUrl + '/images/cantalya-asansor-large.webp',
+    siteUrl + '/images/cantalya-tanitim-large.webp',
     siteUrl + '/images/cantalya-ev-large.webp',
   ],
   description:

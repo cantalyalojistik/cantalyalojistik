@@ -9,6 +9,12 @@ type Story = { title: string; caption: string } & (
   | { film: string; time: string; image?: never }
   | { image: MovingPhotoKind; film?: never; time?: never }
 );
+const introduction = {
+  film: 'cantalya-tanitim',
+  time: '0:43',
+  title: 'Cantalya ile evden eve taşıma',
+  caption: 'Mobilya sökümü, paketleme, asansörlü taşıma ve yeni evde kurulum.',
+} satisfies Story;
 const stories: Story[] = [
   {
     film: 'paketleme',
@@ -65,15 +71,38 @@ const stories: Story[] = [
     caption: 'Yükleme tamamlandığında aracımızın içinden bir kare.',
   },
 ];
+const featuredStories = [introduction, ...stories];
 const filmUrl = (name: string) => withBasePath('/filmler/' + name + '.mp4');
-const poster = (name: string) =>
-  withBasePath(
-    '/images/' +
-      (name === 'asansorlu-tasima'
-        ? 'cantalya-asansor-small'
-        : 'kapak-' + name) +
-      '.webp',
+const poster = (name: string) => {
+  if (name === introduction.film)
+    return withBasePath('/images/cantalya-tanitim-small.webp');
+  if (name === 'asansorlu-tasima')
+    return withBasePath('/images/cantalya-platform-small.webp');
+  return withBasePath('/images/kapak-' + name + '.webp');
+};
+
+function FilmPlayer({ film, title }: { film: string; title: string }) {
+  const attributes = {
+    src: filmUrl(film),
+    poster: poster(film),
+    controls: true,
+    playsInline: true,
+    autoPlay: true,
+    'aria-label': title,
+    'aria-describedby': 'story-caption',
+  };
+  if (film !== introduction.film) return <video {...attributes} muted />;
+  return (
+    <video {...attributes}>
+      <track
+        kind="captions"
+        src={withBasePath('/altyazi/cantalya-tanitim.vtt')}
+        srcLang="tr"
+        label="Türkçe"
+      />
+    </video>
   );
+}
 
 function Viewer({
   items,
@@ -87,6 +116,7 @@ function Viewer({
   close: () => void;
 }) {
   const item = items[index];
+  const isIntroduction = item.film === introduction.film;
   const step = (by: number) =>
     change((index + by + items.length) % items.length);
   return (
@@ -121,25 +151,17 @@ function Viewer({
         <div
           className="viewer-stage"
           data-layout={
-            item.film === 'asansorlu-tasima'
-              ? 'wide'
-              : item.image === 'ev'
-                ? 'horizontal'
-                : 'portrait'
+            isIntroduction
+              ? 'feature'
+              : item.film === 'asansorlu-tasima'
+                ? 'wide'
+                : item.image === 'ev'
+                  ? 'horizontal'
+                  : 'portrait'
           }
         >
           {item.film !== undefined ? (
-            <video
-              key={item.film}
-              src={filmUrl(item.film)}
-              poster={poster(item.film)}
-              controls
-              playsInline
-              muted
-              autoPlay
-              aria-label={item.title}
-              aria-describedby="story-caption"
-            />
+            <FilmPlayer key={item.film} film={item.film} title={item.title} />
           ) : (
             <MovingPhoto
               kind={item.image}
@@ -178,7 +200,7 @@ export function MainFilm() {
     <div className="lead-film">
       <div className="hero-media">
         <MovingPhoto
-          kind="asansor"
+          kind="tanitim"
           priority
           sizes="(min-width:1250px) 580px,(min-width:900px) 50vw,100vw"
         />
@@ -186,17 +208,19 @@ export function MainFilm() {
       <button
         type="button"
         aria-haspopup="dialog"
-        data-video={filmUrl('asansorlu-tasima')}
-        onClick={() => select(1)}
+        data-video={filmUrl(introduction.film)}
+        aria-label="Tanıtım filmini izle, 43 saniye"
+        onClick={() => select(0)}
       >
         <span className="play-disc">
-          <Play fill="currentColor" size={19} />
+          <Play fill="currentColor" size={25} />
         </span>
-        <span>Asansörlü taşımayı izle</span>
+        <span className="film-label">Tanıtım filmini izle</span>
+        <span className="film-time">{introduction.time}</span>
       </button>
       {current !== null && (
         <Viewer
-          items={stories}
+          items={featuredStories}
           index={current}
           change={select}
           close={() => select(null)}

@@ -102,7 +102,11 @@ for (const anchor of ['hizmetler', 'diger-hizmetler', 'bolgeler', 'iletisim', 't
 }
 const localHeadings = new Set();
 assert(!/<img\b[^>]*src="\/hero\.jpg"/.test(homeHtml), 'Do not reuse the old commercial-freight banner on the homepage');
-const homePreview = origin + '/images/cantalya-asansor-large.webp';
+const homePreview = origin + '/images/cantalya-tanitim-large.webp';
+const lead = homeHtml.split('id="sahadan"')[0];
+assert(lead.includes('data-video="/filmler/cantalya-tanitim.mp4"'), 'Missing main film');
+assert(lead.includes('src="/images/cantalya-tanitim-large.webp"'), 'Missing main film cover');
+assert(readFileSync('dist/client/altyazi/cantalya-tanitim.vtt', 'utf8').startsWith('WEBVTT'), 'Missing film captions');
 const homeMeta = homeHtml.match(/<meta\b[^>]*>/gi) ?? [];
 for (const [key, value] of [['property', 'og:image'], ['name', 'twitter:image']]) {
   const tag = homeMeta.find((tag) => attribute(tag, key) === value);
@@ -111,6 +115,7 @@ for (const [key, value] of [['property', 'og:image'], ['name', 'twitter:image']]
 checkMedia(homePreview, '/');
 const gallery = homeHtml.split('id="sahadan"')[1].split('</section>')[0];
 assert(/<button\b[^>]*\sdata-video="/i.test(gallery), 'Homepage gallery needs a video button');
+assert(gallery.includes('data-video="/filmler/asansorlu-tasima.mp4"'), 'Keep the lift short in the gallery');
 assert(!/Şehirler arası ve ticari taşıma da devam ediyor|Türkiye geneli parça eşya, ambar/.test(homeHtml), 'Commercial freight promotion belongs to Canlog, not the Cantalya homepage');
 for (const path of ['/ambar-nakliye', '/paletli-yuk-tasima', '/parsiyel-nakliye', '/ticari-yuk-tasima']) {
   assert(!homeHtml.includes(`href="${path}"`), `Do not promote commercial freight from the Cantalya homepage: ${path}`);

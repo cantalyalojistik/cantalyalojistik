@@ -2,6 +2,10 @@ import { withBasePath } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 const photos = {
+  tanitim: [
+    960,
+    'Cantalya tanıtım filmi kapağında dış cephe asansörüyle taşınan paketli mobilyalar',
+  ],
   asansor: [
     810,
     'Koruyucu ambalajla sarılmış iki berjer dış cephe asansörünün platformunda',

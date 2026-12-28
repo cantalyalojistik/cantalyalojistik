@@ -24,10 +24,10 @@ export const metadata: Metadata = {
     url: siteUrl,
     images: [
       {
-        url: `${siteUrl}/images/cantalya-asansor-large.webp`,
+        url: `${siteUrl}/images/cantalya-tanitim-large.webp`,
         width: 1440,
-        height: 810,
-        alt: 'Cantalya ekibinin paketlediği berjerler dış cephe asansöründe',
+        height: 960,
+        alt: 'Cantalya tanıtım filmi kapağında asansörle taşınan paketli mobilyalar',
       },
     ],
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: 'Antalya Evden Eve Profesyonel Taşıma | Cantalya',
     description:
       'Antalya’da uygun fiyatlı evden eve nakliyat. Paketleme, asansörlü taşıma ve mobilya kurulumu için ücretsiz keşif isteyin. Parça eşya için de 7/24 arayın.',
-    images: [`${siteUrl}/images/cantalya-asansor-large.webp`],
+    images: [`${siteUrl}/images/cantalya-tanitim-large.webp`],
   },
   robots: {
     index: true,
