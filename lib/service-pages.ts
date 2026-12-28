@@ -315,9 +315,9 @@ export const servicePages: Record<string, ServicePage> = {
 };
 
 const localShareImages: Partial<Record<string, string>> = {
-  'evden-eve-nakliyat': 'ambalajli-ev-esyalari-large.webp',
-  'antalya-parca-esya-tasima': 'ambalajli-ev-esyalari-large.webp',
-  'asansorlu-evden-eve-nakliyat': 'asansorlu-ev-tasima-large.webp',
+  'evden-eve-nakliyat': 'cantalya-ev-large.webp',
+  'antalya-parca-esya-tasima': 'cantalya-parca-large.webp',
+  'asansorlu-evden-eve-nakliyat': 'cantalya-platform-large.webp',
 };
 
 export function createServiceMetadata(slug: keyof typeof servicePages): Metadata {

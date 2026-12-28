@@ -7,12 +7,13 @@ import {
   House,
   MapPin,
   MessageCircle,
-  MoveVertical,
   PackageCheck,
   Phone,
   ShieldCheck,
-  Sofa,
 } from 'lucide-react';
+import { Masthead } from '@/components/masthead';
+import { FieldStories, MainFilm } from '@/components/field-stories';
+import { CustomerReviews } from '@/components/customer-reviews';
 import { buttonVariants } from '@/components/ui/button';
 import { LocalQuote } from '@/components/local-quote';
 import { MovingPhoto, type MovingPhotoKind } from '@/components/moving-photo';
@@ -30,9 +31,8 @@ const whatsappUrl = `https://wa.me/${phoneInternational}?text=${encodeURICompone
 const localServices = [
   {
     id: 'ev',
-    icon: House,
     action: 'Evimi taşıtacağım',
-    photo: 'packing' as MovingPhotoKind,
+    photo: 'ev' as MovingPhotoKind,
     href: '/evden-eve-nakliyat',
     title: 'Evden eve nakliyat',
     description:
@@ -40,19 +40,17 @@ const localServices = [
   },
   {
     id: 'parca',
-    icon: Sofa,
     action: 'Parça eşya taşıtacağım',
-    photo: 'packing' as MovingPhotoKind,
+    photo: 'parca' as MovingPhotoKind,
     href: '/antalya-parca-esya-tasima',
-    title: 'Şehir içi parça eşya taşıma',
+    title: 'Parça eşya taşıma',
     description:
       'Tek koltuk, buzdolabı veya birkaç parça mobilya için iki semti ve katları söyleyin. İsterseniz WhatsApp’tan fotoğraf gönderin.',
   },
   {
     id: 'asansor',
-    icon: MoveVertical,
     action: 'Asansörlü ev taşıma istiyorum',
-    photo: 'lift' as MovingPhotoKind,
+    photo: 'platform' as MovingPhotoKind,
     href: '/asansorlu-evden-eve-nakliyat',
     title: 'Asansörlü ev taşıma',
     description:
@@ -142,6 +140,11 @@ const structuredData = {
   '@id': `${siteUrl}/#business`,
   name: 'Cantalya Nakliye & Lojistik',
   url: siteUrl,
+  slogan: 'Eşyalarınız Bizimle Güvende',
+  image: [
+    siteUrl + '/images/cantalya-asansor-large.webp',
+    siteUrl + '/images/cantalya-ev-large.webp',
+  ],
   description:
     'Antalya içinde evden eve nakliyat, asansörlü ev taşıma ve tek parça eşya taşıma hizmetleri.',
   telephone: '+90 541 541 32 89',
@@ -176,7 +179,7 @@ const faqStructuredData = {
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-x-clip bg-background pb-24 text-foreground sm:pb-0">
+    <main className="home-local min-h-screen overflow-x-clip bg-white pb-24 text-foreground sm:pb-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -185,272 +188,133 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
       />
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#071826]/95 text-white backdrop-blur-xl">
-        <div className="site-shell flex h-16 items-center justify-between gap-2 sm:h-20 sm:gap-4">
-          <a
-            href="#top"
-            className="flex items-center gap-2 sm:gap-3"
-            aria-label="Cantalya Nakliye & Lojistik ana sayfa"
-          >
-            <span className="logo-mark max-[360px]:hidden" aria-hidden="true">
-              C
-            </span>
-            <span>
-              <span className="block text-[13px] font-bold tracking-[0.12em] sm:text-[15px]">
-                CANTALYA
-              </span>
-              <span className="block text-[9px] font-semibold tracking-[0.12em] text-orange-300 sm:text-[10px] sm:tracking-[0.18em]">
-                NAKLİYE&amp;LOJİSTİK
-              </span>
-            </span>
-          </a>
-          <nav
-            className="hidden items-center gap-6 text-sm text-slate-300 lg:flex"
-            aria-label="Ana menü"
-          >
-            <a className="nav-link" href="#hizmetler">
-              Hizmetler
-            </a>
-            <a className="nav-link" href="#nasil-calisir">
-              Nasıl çalışır?
-            </a>
-            <a className="nav-link" href="#bolgeler">
-              Hizmet bölgeleri
-            </a>
-            <a className="nav-link" href="#iletisim">
-              İletişim
-            </a>
-          </nav>
-          <a
-            href={`tel:+${phoneInternational}`}
-            className={cn(
-              buttonVariants({ size: 'lg' }),
-              'h-11 rounded-xl bg-white px-2 text-[13px] font-semibold tabular-nums text-slate-950 hover:bg-orange-50 sm:px-4 sm:text-sm',
-            )}
-          >
-            <Phone className="size-4" aria-hidden="true" />
-            <span>{phoneDisplay}</span>
-          </a>
-        </div>
-      </header>
-      <section id="top" className="hero-section photo-hero scroll-mt-24">
-        <div className="hero-media" aria-hidden="true">
-          <MovingPhoto kind="packing" priority decorative />
-        </div>
-        <div className="hero-photo-shade" aria-hidden="true" />
-        <div className="site-shell grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-[.95fr_1.05fr] lg:gap-12 lg:py-16">
-          <div>
-            <p className="flex items-center gap-2 text-sm font-semibold text-orange-200">
-              <Clock3 className="size-4" aria-hidden="true" />
-              Bizi 7/24 arayabilirsiniz
+      <Masthead home />
+      <section id="top" className="lead-section scroll-mt-24">
+        <div className="site-shell lead-inner">
+          <div className="lead-intro">
+            <p className="kicker">
+              <MapPin size={17} strokeWidth={2.4} /> Antalya şehir içi nakliyat
             </p>
-            <h1 className="mt-4 text-[clamp(2rem,8.4vw,3rem)] leading-[1.08] font-bold tracking-[-0.045em] text-white lg:text-[clamp(2.8rem,4.6vw,3.65rem)]">
-              Antalya’da Ev ve{' '}
-              <span className="block text-orange-400">Parça Eşya Taşıma</span>
+            <h1>
+              Evden Eve <em>Profesyonel Taşıma</em>
             </h1>
-            <p className="mt-4 max-w-lg text-base leading-6 text-slate-200 sm:text-lg sm:leading-7">
-              Eviniz için ücretsiz keşif isteyin. Tek bir eşya içinse iki semti
-              ve katları söyleyin, fiyatı ve müsaitliği konuşalım.
+            <p className="lead-copy">
+              Eşyalarınızı tek tek paketliyor, yeni evinizde mobilyalarınızı
+              kuruyoruz.{' '}
+              <strong>Uygun fiyatlı, asansörlü ve paketlemeli taşıma</strong>{' '}
+              için ücretsiz keşif isteyin.
             </p>
-            <nav
-              className="mt-5 grid gap-2 lg:hidden"
-              aria-label="Hizmet seçip teklif alın"
-            >
-              {localServices.map(({ id, icon: Icon, action }) => (
-                <a
-                  key={id}
-                  href="#teklif"
-                  onClick={() =>
-                    window.dispatchEvent(
-                      new CustomEvent('cantalya-service', { detail: id }),
-                    )
-                  }
-                  className="flex min-h-13 items-center gap-3 rounded-xl border border-white/25 bg-slate-950/40 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-orange-300 sm:text-base"
-                >
-                  <Icon
-                    className="size-5 shrink-0 text-orange-300"
-                    aria-hidden="true"
-                  />
-                  {action}
-                  <ArrowRight
-                    className="ml-auto size-4 shrink-0"
-                    aria-hidden="true"
-                  />
-                </a>
-              ))}
-            </nav>
-            <div className="mt-7 hidden flex-wrap gap-3 lg:flex">
-              <a
-                href={`tel:+${phoneInternational}`}
-                className={cn(
-                  buttonVariants({ size: 'lg' }),
-                  'h-13 rounded-xl bg-orange-400 px-5 text-base font-semibold text-slate-950 hover:bg-orange-300',
-                )}
-              >
-                <Phone className="size-5" aria-hidden="true" />
-                Hemen ara
+            <div className="lead-actions">
+              <a href="#teklif" className="filled-link">
+                Fiyat teklifi al <ArrowRight size={19} />
               </a>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className={cn(
-                  buttonVariants({ variant: 'outline', size: 'lg' }),
-                  'h-13 rounded-xl border-white/40 bg-transparent px-5 text-base text-white hover:bg-white/10 hover:text-white',
-                )}
+                className="chat-link"
               >
-                <MessageCircle className="size-5" aria-hidden="true" />
-                WhatsApp’tan yazın
+                <MessageCircle size={19} /> WhatsApp’tan yaz
               </a>
             </div>
             <a
               href={mapsUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white underline decoration-white/50 underline-offset-4 hover:text-orange-200 lg:mt-5"
+              className="map-action"
             >
-              <MapPin className="size-4 text-orange-300" aria-hidden="true" />
-              Google’da müşteri yorumlarını okuyun
-              <ArrowUpRight className="size-4" aria-hidden="true" />
+              <MapPin size={16} /> Google Haritalar’da Cantalya{' '}
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
+          <MainFilm />
+        </div>
+      </section>
+      <section aria-label="Taşıma hizmetlerimiz" className="advantages">
+        <div className="site-shell">
+          <div>
+            <House /> Ücretsiz yerinde keşif
+          </div>
+          <div>
+            <PackageCheck /> Mobilya söküm ve kurulum
+          </div>
+          <div>
+            <ShieldCheck /> Poliçe kapsamında sigorta
+          </div>
+          <div>
+            <Clock3 /> 7/24 telefon desteği
+          </div>
+        </div>
+      </section>
+      <section id="hizmetler" className="home-services scroll-mt-24">
+        <div id="diger-hizmetler" className="site-shell scroll-mt-24">
+          <p className="kicker">Hizmetlerimiz</p>
+          <h2 className="story-heading">Neyi taşıyalım?</h2>
+          <div className="service-list">
+            {localServices.map((item) => (
+              <article key={item.id}>
+                <a href={withBasePath(item.href)}>
+                  <div>
+                    <MovingPhoto
+                      kind={item.photo}
+                      sizes="(min-width: 1280px) 380px, (min-width: 768px) 33vw, 100vw"
+                    />
+                  </div>
+                  <h3>
+                    {item.title} <ArrowUpRight size={22} />
+                  </h3>
+                </a>
+                <p>{item.description}</p>
+                <a
+                  className="text-action"
+                  href="#teklif"
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent('cantalya-service', { detail: item.id }),
+                    )
+                  }
+                >
+                  {item.action}
+                  <ArrowRight size={16} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <CustomerReviews />
+      <FieldStories />
+      <section id="nasil-calisir" className="quote-area scroll-mt-20">
+        <div className="site-shell grid gap-9 lg:grid-cols-[.95fr_1.05fr] lg:gap-16">
+          <div>
+            <p className="kicker">Ücretsiz keşif</p>
+            <h2 className="story-heading">Taşıma fiyatına neler dahil?</h2>
+            <p className="mt-5 max-w-lg leading-7">
+              Eşya miktarına, mesafeye ve iki binanın katlarına göre fiyat
+              veriyoruz. Yalnızca ihtiyacınız olan hizmetleri birlikte seçelim.
+            </p>
+            <ol className="price-steps">
+              <li>
+                Semtleri ve katları söyleyin. İsterseniz WhatsApp’tan eşya
+                fotoğrafı da gönderin.
+              </li>
+              <li>
+                Evinizi ücretsiz görelim. Paketleme, söküm, kurulum ve dış
+                asansör ihtiyacını netleştirelim.
+              </li>
+              <li>
+                Taşıma gününden önce fiyatı, hizmet kapsamını ve sigorta
+                koşullarını birlikte gözden geçirelim.
+              </li>
+            </ol>
+            <a href={`tel:+${phoneInternational}`} className="text-action">
+              <Phone size={17} />
+              {phoneDisplay}
             </a>
           </div>
           <div id="teklif" className="min-w-0 scroll-mt-20 sm:scroll-mt-24">
             <LocalQuote />
           </div>
-        </div>
-      </section>
-      <section
-        className="border-b border-slate-200 bg-white"
-        aria-label="Taşıma hizmetlerimiz"
-      >
-        <div className="site-shell grid gap-5 py-7 text-sm font-medium text-slate-600 sm:grid-cols-3">
-          <div className="trust-item">
-            <House
-              className="size-5 shrink-0 text-orange-600"
-              aria-hidden="true"
-            />
-            Ücretsiz yerinde keşif
-          </div>
-          <div className="trust-item">
-            <PackageCheck
-              className="size-5 shrink-0 text-orange-600"
-              aria-hidden="true"
-            />
-            Ambalajlama ve sökme-kurma
-          </div>
-          <div className="trust-item">
-            <ShieldCheck
-              className="size-5 shrink-0 text-orange-600"
-              aria-hidden="true"
-            />
-            Poliçe kapsamında sigortalı taşıma
-          </div>
-        </div>
-      </section>
-      <section id="hizmetler" className="scroll-mt-24 py-16 sm:py-24">
-        <div className="site-shell">
-          <div id="diger-hizmetler" className="scroll-mt-24">
-            <p className="eyebrow">Antalya şehir içi nakliye</p>
-            <h2 className="section-title">
-              Hangi taşıma hizmetine ihtiyacınız var?
-            </h2>
-          </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {localServices.map((item) => {
-              const Icon = item.icon;
-              return (
-                <a
-                  key={item.href}
-                  href={withBasePath(item.href)}
-                  className="service-photo-card group"
-                >
-                  <div className="service-photo-media">
-                    <MovingPhoto
-                      kind={item.photo}
-                      sizes="(min-width: 1280px) 380px, (min-width: 768px) 33vw, 100vw"
-                      className={
-                        item.icon === Sofa ? 'small-move-photo' : undefined
-                      }
-                    />
-                  </div>
-                  <div className="service-photo-shade" aria-hidden="true" />
-                  <div className="service-photo-content max-md:pt-20">
-                    <div className="flex items-center justify-between">
-                      <span className="grid size-11 place-items-center rounded-xl border border-white/20 bg-white/10 text-orange-300 backdrop-blur-sm">
-                        <Icon className="size-6" aria-hidden="true" />
-                      </span>
-                      <ArrowUpRight
-                        className="size-5 text-orange-300 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <h3 className="mt-5 text-xl font-semibold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mb-5 mt-3 text-sm leading-6 text-slate-200">
-                      {item.description}
-                    </p>
-                    <span className="mt-auto inline-flex text-sm font-semibold text-orange-300">
-                      Hizmeti inceleyin
-                    </span>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-      <section
-        id="nasil-calisir"
-        className="moving-process scroll-mt-24 bg-[#0b2234] py-16 text-white sm:py-24"
-      >
-        <div className="process-media" aria-hidden="true">
-          <MovingPhoto kind="lift" decorative />
-        </div>
-        <div className="process-photo-shade" aria-hidden="true" />
-        <div className="site-shell relative grid gap-10 lg:grid-cols-[.85fr_1.15fr]">
-          <div>
-            <p className="eyebrow text-orange-300">Tekliften teslimata</p>
-            <h2 className="mt-4 text-3xl font-bold tracking-[-0.035em] sm:text-5xl">
-              Taşıma fiyatına neler dahil?
-            </h2>
-            <p className="mt-5 leading-7 text-slate-300">
-              Bina önünde teslim ile kata kadar taşıma farklı ekip ve zaman
-              gerektirebilir. Fiyatı hesaplarken iki adresin koşullarını ve
-              hangi işleri üstleneceğimizi baştan belirliyoruz.
-            </p>
-          </div>
-          <ol className="grid gap-4">
-            {[
-              [
-                '01',
-                'Eşyanızı ve iki konumu paylaşın',
-                'İlçe, mahalle, kat ve eşya fotoğraflarıyla başlayalım. Ev taşımanız için ücretsiz yerinde keşif de yapalım.',
-              ],
-              [
-                '02',
-                'Hizmet kapsamını ve fiyatı netleştirelim',
-                'Ambalajlama, sökme-kurma, asansör ihtiyacı, poliçe koşulları ve taşıma tarihini teklifinizde belirleyelim.',
-              ],
-              [
-                '03',
-                'Kararlaştırılan plana göre taşıyalım',
-                'Kararlaştırdığımız gün eşyaları alıp yeni adresinize teslim edelim. Anlaştığımız kurulum işlerini tamamlayalım.',
-              ],
-            ].map(([number, title, description]) => (
-              <li key={number} className="process-row">
-                <span className="text-sm font-bold text-orange-300">
-                  {number}
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">
-                    {description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
       <section id="bolgeler" className="scroll-mt-24 py-16 sm:py-24">
@@ -497,10 +361,7 @@ export default function Home() {
       <section className="border-y border-slate-200 bg-white py-16 sm:py-24">
         <div className="site-shell grid gap-10 lg:grid-cols-[.65fr_1.35fr]">
           <div>
-            <p className="eyebrow">Sık sorulanlar</p>
-            <h2 className="section-title">
-              Taşınmadan önce bilmek istedikleriniz.
-            </h2>
+            <h2 className="section-title">Sık sorulan sorular</h2>
             <p className="section-copy">
               Fiyat ve hizmet kapsamı eşyanıza ve taşıma koşullarına göre
               belirlenir. Kendi taşınmanız için bizi arayabilirsiniz.
@@ -570,9 +431,7 @@ export default function Home() {
             <strong className="block text-base text-slate-900">
               Cantalya Nakliye &amp; Lojistik
             </strong>
-            <p className="mt-1">
-              Antalya şehir içi nakliye · Evden eve ve parça eşya taşıma
-            </p>
+            <p className="mt-1">Eşyalarınız Bizimle Güvende</p>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-3">
             <a
@@ -615,7 +474,7 @@ export default function Home() {
           href="#teklif"
           className={cn(
             buttonVariants({ size: 'lg' }),
-            'h-12 rounded-xl bg-orange-400 font-semibold text-slate-950 hover:bg-orange-300',
+            'h-12 rounded-xl bg-[#b73b27] font-bold text-white hover:bg-[#9a301d]',
           )}
         >
           <MessageCircle className="size-4" aria-hidden="true" /> Teklif al

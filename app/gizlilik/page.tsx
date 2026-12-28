@@ -1,5 +1,6 @@
+import { Masthead } from '@/components/masthead';
 import type { Metadata } from 'next';
-import { ArrowLeft, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, MessageCircle, ShieldCheck } from 'lucide-react';
 
 import { buttonVariants } from '@/components/ui/button';
 import { siteUrl, withBasePath } from '@/lib/site';
@@ -32,22 +33,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-white/10 bg-[#071826] text-white">
-        <div className="site-shell flex h-20 items-center justify-between gap-5">
-          <a href={withBasePath('/')} className="flex items-center gap-3" aria-label="Cantalya ana sayfa">
-            <span className="logo-mark" aria-hidden="true">C</span>
-            <span>
-              <span className="block text-[15px] font-bold tracking-[0.12em]">CANTALYA</span>
-              <span className="block text-[10px] font-semibold tracking-[0.18em] text-orange-300">NAKLİYE&amp;LOJİSTİK</span>
-            </span>
-          </a>
-          <a href={`tel:+${phoneInternational}`} className={cn(buttonVariants({ size: 'lg' }), 'h-11 rounded-xl bg-white px-4 font-semibold text-slate-950 hover:bg-orange-50')}>
-            <Phone className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline">{phoneDisplay}</span>
-            <span className="sm:hidden">Ara</span>
-          </a>
-        </div>
-      </header>
+      <Masthead />
 
       <section className="hero-section text-white">
         <div className="site-shell py-16 sm:py-20">

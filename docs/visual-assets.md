@@ -1,4 +1,16 @@
-# Temsili taşıma görselleri
+# Cantalya saha fotoğrafları, videoları ve yorumları
+
+28 Aralık 2026 güncellemesinde ana sayfa ile Antalya evden eve, parça eşya ve asansörlü taşıma sayfalarında yalnızca işletme sahibinin gönderdiği görüntüler kullanıldı. Üstteki C ve N ile kamyon işareti videodaki markadan uyarlanan bir vektördür. “Eşyalarınız Bizimle Güvende” metin olarak yer alır.
+
+- Ana kare ve paylaşım görseli IMG_2189, platform karesi IMG_2177 kaydından alındı. Fotoğraflar IMG_2418, IMG_1093, IMG_1449, IMG_2161 ve sloganlı 3EA2360F dosyalarından hazırlandı. Plaka ve başka iletişim bilgileri görünen benzer F7F8272F çekimi kullanılmadı.
+- On videodan beş sessiz kısa film hazırlandı. Paketleme için Cantalya tanıtım kaydı, asansör için 2177, 2189 ve 2196, evden araca için 2FD711CA, 1371, 2123 ve 3008, ambalajın açılması için 2736, kurulum için mobilya kurulum kaydı kullanıldı. İlgisiz işaretler ve numaralar görünen bölümler seçilmedi. Farklı taşınmalara ait sahneler aynı müşterinin işi olarak tanıtılmamalı.
+- Yayın için 720 ve 1440 piksel genişlikte WebP fotoğraflar, dikey film kapakları ve yalnızca izleme isteğiyle yüklenen H.264 MP4 videolar hazırlandı. Ham çekimler, ses kanalları ve çekim konumu yayımlanmıyor.
+- Yorumlar 28 Aralık tarihli müşteri yorumları ekran kaydından alınan, yıldızları ve metni okunabilen seçili beş yıldızlı değerlendirmelerdir. 87 ev taşıma ve 38 küçük taşıma yorumu seçildi. Uzun yorumların görünen bir kısmı “Alıntı” olarak işaretlendi. Profil fotoğrafı ve tam soyadı kullanılmıyor. Ekran kaydı yayın dosyası değildir. Bunlar Google yorumu veya genel puan olarak sunulmamalı. Google’da yorum yazma bağlantısı ayrıca Cantalya Nakliye & Lojistik Muratpaşa profiline gider.
+- Yeni içerik eklenince statik site ve iletişim kontrollerini, mobil oynatımı, yorum sayfalarını ve gerçek yayın adreslerini sınayın.
+
+## Önceki görsellerin geçmişi
+
+Aşağıdaki 17 Ekim kaydı tarihsel bilgidir. Bu görseller yeni tasarımda kullanılmıyor.
 
 17 Ekim 2026: Kullanıcı, paketlenmiş ev eşyası ile dış cephe asansörü/kamyon görsellerinin temsili olarak hazırlanmasını ve metinlerin arka planında kullanılmasını onayladı.
 

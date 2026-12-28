@@ -1,18 +1,32 @@
 import { withBasePath } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
-const movingPhotos = {
-  packing: {
-    file: 'ambalajli-ev-esyalari',
-    alt: 'Balonlu naylonla ambalajlanmış koltuk, mobilya ve taşınma kolileri',
-  },
-  lift: {
-    file: 'asansorlu-ev-tasima',
-    alt: 'Apartman cephesindeki eşya taşıma asansörü ve nakliye kamyonu',
-  },
+const photos = {
+  asansor: [
+    810,
+    'Koruyucu ambalajla sarılmış iki berjer dış cephe asansörünün platformunda',
+  ],
+  platform: [
+    810,
+    'Paketli ev eşyaları apartmanın dış cephesindeki taşıma asansöründe',
+  ],
+  ev: [1080, 'Salonda ayrı ayrı paketlediğimiz koltuklar ve mobilya parçaları'],
+  parca: [
+    1920,
+    'Mavi balonlu ambalaja sarılmış eşyaların kapalı kasaya yerleşimi',
+  ],
+  arac: [
+    1920,
+    'Ambalajlı koltukların ve küçük parçaların araç içinde sabitlenmesi',
+  ],
+  koltuk: [1920, 'Paketlenmiş koltuk ve sallanan sandalye taşınmaya hazır'],
+  guvende: [
+    1800,
+    'Araçtaki paketli eşyalar ve Eşyalarınız Bizimle Güvende yazısı',
+  ],
 } as const;
 
-export type MovingPhotoKind = keyof typeof movingPhotos;
+export type MovingPhotoKind = keyof typeof photos;
 
 export function MovingPhoto({
   kind,
@@ -27,15 +41,17 @@ export function MovingPhoto({
   decorative?: boolean;
   sizes?: string;
 }) {
-  const photo = movingPhotos[kind];
+  const [height, alt] = photos[kind];
+  const path = withBasePath('/images/cantalya-' + kind);
   return (
+    // oxlint-disable-next-line next/no-img-element -- Static export with pre-encoded WebP srcset.
     <img
-      src={withBasePath(`/images/${photo.file}-large.webp`)}
-      srcSet={`${withBasePath(`/images/${photo.file}-small.webp`)} 720w, ${withBasePath(`/images/${photo.file}-large.webp`)} 1440w`}
+      src={path + '-large.webp'}
+      srcSet={path + '-small.webp 720w, ' + path + '-large.webp 1440w'}
       sizes={sizes}
       width={1440}
-      height={960}
-      alt={decorative ? '' : photo.alt}
+      height={height}
+      alt={decorative ? '' : alt}
       aria-hidden={decorative || undefined}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : undefined}

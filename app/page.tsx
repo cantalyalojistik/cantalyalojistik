@@ -5,9 +5,9 @@ import { siteUrl } from '@/lib/site';
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: 'Antalya Şehir İçi Nakliye ve Parça Eşya Taşıma | Cantalya',
+  title: 'Antalya Evden Eve Profesyonel Taşıma | Cantalya',
   description:
-    'Antalya’da evden eve nakliyat, asansörlü ev taşıma ve tek parça eşya için fiyat alın. Ücretsiz ev keşfi veya müsaitlik için 7/24 arayın.',
+    'Antalya’da uygun fiyatlı evden eve nakliyat. Paketleme, asansörlü taşıma ve mobilya kurulumu için ücretsiz keşif isteyin. Parça eşya için de 7/24 arayın.',
   alternates: { canonical: siteUrl },
 };
 

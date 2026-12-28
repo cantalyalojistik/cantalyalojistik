@@ -1,3 +1,6 @@
+import { Masthead } from '@/components/masthead';
+import { CustomerReviews } from '@/components/customer-reviews';
+import { FieldStories } from '@/components/field-stories';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, MapPin, MessageCircle, Phone, Route, Truck } from 'lucide-react';
 
 import { LocalQuote } from '@/components/local-quote';
@@ -18,9 +21,9 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
     : service.slug === 'asansorlu-evden-eve-nakliyat' ? 'asansor' : 'ev';
   const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Cantalya%20Nakliye%20%26%20Lojistik&query_place_id=ChIJm-pmYLuRwxQRROKa0Tmex7Q';
   const servicePhotos: Partial<Record<string, MovingPhotoKind>> = {
-    'evden-eve-nakliyat': 'packing',
-    'antalya-parca-esya-tasima': 'packing',
-    'asansorlu-evden-eve-nakliyat': 'lift',
+    'evden-eve-nakliyat': 'ev',
+    'antalya-parca-esya-tasima': 'parca',
+    'asansorlu-evden-eve-nakliyat': 'platform',
   };
   const photoKind = servicePhotos[service.slug];
   const structuredData = [
@@ -67,27 +70,10 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
   const whatsAppUrl = `https://wa.me/${phoneInternational}?text=${encodeURIComponent(whatsAppMessage)}`;
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-background text-foreground">
+    <main className="min-h-screen overflow-x-clip bg-background text-foreground pb-20 sm:pb-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#071826]/95 text-white backdrop-blur-xl">
-        <div className="site-shell flex h-17 items-center justify-between gap-2 sm:h-20">
-          <a href={withBasePath('/')} className="flex items-center gap-2 sm:gap-3" aria-label="Cantalya Nakliye ve Lojistik ana sayfa">
-            <span className="logo-mark" aria-hidden="true">C</span>
-            <span>
-              <span className="text-[13px] font-bold tracking-[0.10em] min-[370px]:text-[15px]">CANTALYA</span>
-              <span className="hidden text-[10px] font-semibold tracking-[0.18em] text-orange-300 min-[370px]:block">NAKLİYE&amp;LOJİSTİK</span>
-            </span>
-          </a>
-          <div className="flex items-center gap-3">
-            <a href={withBasePath('/#hizmetler')} className="hidden text-sm font-medium text-slate-300 hover:text-white sm:inline-flex">Tüm hizmetler</a>
-            <a href={`tel:+${phoneInternational}`} className={cn(buttonVariants({ size: 'lg' }), 'h-11 rounded-xl bg-white px-2 text-[13px] font-bold tabular-nums text-slate-950 hover:bg-orange-50 sm:px-4 sm:text-sm')}>
-              <Phone className="size-4" aria-hidden="true" />
-              <span>{phoneDisplay}</span>
-            </a>
-          </div>
-        </div>
-      </header>
+      <Masthead />
 
       {photoKind ? (
         <section className="local-hero" aria-labelledby="hizmet-basligi">
@@ -103,7 +89,7 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
               <h1 id="hizmet-basligi" className="mt-4 text-balance font-bold tracking-[-0.045em]">{service.title}</h1>
               <p className="mt-4 max-w-[33rem] text-base leading-relaxed text-slate-200 sm:text-lg">{service.lead}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href={`tel:+${phoneInternational}`} className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-orange-400 px-5 py-3 font-bold text-slate-950 transition hover:bg-orange-300">
+                <a href={`tel:+${phoneInternational}`} className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#b43824] px-5 py-3 font-bold text-white transition hover:bg-[#982d1e]">
                   <Phone className="size-5" aria-hidden="true" />
                   {quoteType === 'parca' ? 'Müsaitlik için ara' : 'Ücretsiz keşif için ara'}
                 </a>
@@ -164,7 +150,7 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
       )}
 
       {service.localDistricts ? (
-        <section id="teklif" aria-labelledby="teklif-basligi" className="scroll-mt-18 bg-slate-50 py-10 sm:scroll-mt-20 sm:py-16">
+        <section id="teklif" aria-labelledby="teklif-basligi" className="scroll-mt-18 bg-white py-10 sm:scroll-mt-20 sm:py-16">
           <div className="site-shell grid gap-7 lg:grid-cols-[.9fr_1.1fr] lg:items-start lg:gap-16">
             <div className="lg:pt-5">
               <p className="eyebrow">{quoteType === 'parca' ? 'Parça eşya' : 'Ev taşıma'} teklifi</p>
@@ -192,6 +178,13 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
         </div>
       </section>
 
+      )}
+
+      {photoKind && (
+        <>
+          <CustomerReviews initialGroup={quoteType === 'parca' ? 2 : 1} />
+          <FieldStories />
+        </>
       )}
 
       {service.details && (
@@ -312,7 +305,7 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
           <a href={`tel:+${phoneInternational}`} className={cn(buttonVariants({ size: 'lg' }), 'h-12 rounded-xl bg-slate-950 text-white hover:bg-slate-800')}>
             <Phone className="size-4" aria-hidden="true" /> Hemen ara
           </a>
-          <a href="#teklif-formu" className={cn(buttonVariants({ size: 'lg' }), 'h-12 rounded-xl bg-orange-400 font-semibold text-slate-950 hover:bg-orange-300')}>
+          <a href="#teklif-formu" className={cn(buttonVariants({ size: 'lg' }), 'h-12 rounded-xl bg-[#b73b27] font-bold text-white hover:bg-[#9a301d]')}>
             <MessageCircle className="size-4" aria-hidden="true" /> Teklif al
           </a>
         </div>
