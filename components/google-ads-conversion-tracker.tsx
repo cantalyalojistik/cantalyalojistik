@@ -2,9 +2,6 @@
 
 import { useEffect } from 'react';
 
-const conversionDestination = 'AW-18420736857/-kbvCIOJu-scENnG2M9E';
-const sessionConversionKey = 'cantalya-contact-conversion-reported';
-
 declare global {
   interface Window {
     dataLayer?: unknown[];
@@ -12,63 +9,78 @@ declare global {
   }
 }
 
-function getGtag() {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag =
-    window.gtag ||
-    ((...args: unknown[]) => {
-      window.dataLayer?.push(args);
-    });
+// Preserve the existing Ads contact-click signal during the transition.
+// This is never a verified call, sent WhatsApp message or completed move.
+const adsContact = 'AW-18420736857/-kbvCIOJu-scENnG2M9E';
+const sessionKey = 'cantalya-contact-conversion-reported';
+let reportedInDocument = false;
 
-  return window.gtag;
+type Service = 'ev' | 'parca' | 'asansor';
+const services = new Map<string, Service>([
+  ['/evden-eve-nakliyat', 'ev'],
+  ['/antalya-parca-esya-tasima', 'parca'],
+  ['/asansorlu-evden-eve-nakliyat', 'asansor'],
+]);
+
+function serviceChoice(value?: string) {
+  if (value === 'ev' || value === 'parca' || value === 'asansor') return value;
 }
 
-export function reportContactConversion(method: 'phone' | 'whatsapp') {
+// A click or opening a draft does not confirm a call or an enquiry.
+// Only send fixed categories, never free text, addresses, numbers or query strings.
+export function reportContactInteraction(
+  method: 'phone' | 'whatsapp',
+  source: 'link' | 'quote' = 'link',
+  selected?: Service,
+) {
   if (typeof window === 'undefined') return;
-  // Local previews must not create real advertising conversions.
-  if (!['cantalyalojistik.com', 'www.cantalyalojistik.com'].includes(window.location.hostname)) return;
-
-  const gtag = getGtag();
-
-  gtag('event', `${method}_click`, {
+  const { hostname, pathname } = window.location;
+  if (!['cantalyalojistik.com', 'www.cantalyalojistik.com'].includes(hostname)) return;
+  const page = services.get(pathname.replace(/\/$/, '')) ?? (pathname === '/' ? 'home' : 'other');
+  const name = method === 'phone' ? 'phone_click'
+    : source === 'quote' ? 'quote_draft_request' : 'whatsapp_click';
+  window.dataLayer ??= [];
+  window.gtag ??= function () {
+    // Google Tag expects the queued command as an Arguments object.
+    // oxlint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
+  };
+  window.gtag('event', name, {
     event_category: 'contact',
     contact_method: method,
-    page_path: window.location.pathname,
+    contact_source: source,
+    contact_service: serviceChoice(selected) ?? page,
+    landing_service: page,
   });
 
+  if (source !== 'link' || page === 'other' || reportedInDocument) return;
   try {
-    if (window.sessionStorage.getItem(sessionConversionKey)) return;
-    window.sessionStorage.setItem(sessionConversionKey, method);
+    if (window.sessionStorage.getItem(sessionKey)) return;
+    window.sessionStorage.setItem(sessionKey, method);
   } catch {
-    // Privacy settings may block browser storage. Conversion tracking should
-    // still work in that case, even if per-session deduplication is unavailable.
+    // Still deduplicate within the document if storage is disabled.
   }
-
-  gtag('event', 'conversion', {
-    send_to: conversionDestination,
-    value: 1,
-    currency: 'TRY',
-  });
+  reportedInDocument = true;
+  window.gtag('event', 'conversion', { send_to: adsContact });
 }
 
 export function GoogleAdsConversionTracker() {
   useEffect(() => {
     function handleContactClick(event: MouseEvent) {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-
-      const link = target.closest('a');
-      const href = link?.getAttribute('href') || '';
-
-      if (href.startsWith('tel:')) {
-        reportContactConversion('phone');
-      } else if (href.includes('wa.me/')) {
-        reportContactConversion('whatsapp');
+      if (event.defaultPrevented || !(event.target instanceof Element)) return;
+      const link = event.target.closest('a');
+      if (!link) return;
+      const href = link.getAttribute('href') ?? '';
+      const selected = serviceChoice(link.dataset.service);
+      if (href === 'tel:+905415413289') {
+        reportContactInteraction('phone', 'link', selected);
+      } else if (/^https:\/\/wa\.me\/905415413289(?:\?|$)/.test(href)) {
+        reportContactInteraction('whatsapp', 'link', selected);
       }
     }
 
-    document.addEventListener('click', handleContactClick, true);
-    return () => document.removeEventListener('click', handleContactClick, true);
+    document.addEventListener('click', handleContactClick);
+    return () => document.removeEventListener('click', handleContactClick);
   }, []);
 
   return null;

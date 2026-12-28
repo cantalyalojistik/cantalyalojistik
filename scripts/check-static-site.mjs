@@ -30,10 +30,10 @@ for (const path of [...previousRoutes, ...newRoutes]) {
 }
 let linkCount = 0;
 const homeHtml = readFileSync(routeFile('/'), 'utf8');
-assert(homeHtml.includes('Antalya Şehir İçi ve Şehirler Arası'), 'Homepage must include intercity home moving');
-assert(homeHtml.includes('Profesyonel Evden Eve Nakliyat'), 'Homepage must include professional home moving');
-assert(homeHtml.includes('id="diger-hizmetler"'), 'Preserve the existing service-section anchor');
-assert(homeHtml.includes('Birkaç parça eşyadan evinizin tamamına.'), 'Homepage must focus on household moving');
+for (const anchor of ['hizmetler', 'diger-hizmetler', 'bolgeler', 'iletisim', 'teklif']) {
+  assert(homeHtml.includes(`id="${anchor}"`), `Missing homepage section ${anchor}`);
+}
+const localHeadings = new Set();
 assert(!/<img\b[^>]*src="\/hero\.jpg"/.test(homeHtml), 'Do not reuse the old commercial-freight banner on the homepage');
 assert(homeHtml.includes(`property="og:image" content="${origin}/images/ambalajli-ev-esyalari-large.webp"`), 'Homepage share preview must use the household-moving image');
 assert(!/Şehirler arası ve ticari taşıma da devam ediyor|Türkiye geneli parça eşya, ambar/.test(homeHtml), 'Commercial freight promotion belongs to Canlog, not the Cantalya homepage');
@@ -42,7 +42,17 @@ for (const path of ['/ambar-nakliye', '/paletli-yuk-tasima', '/parsiyel-nakliye'
 }
 for (const path of ['/', '/evden-eve-nakliyat', '/antalya-parca-esya-tasima', '/asansorlu-evden-eve-nakliyat']) {
   const html = readFileSync(routeFile(path), 'utf8');
-  assert(html.includes('Aksu') && html.includes('Serik'), `Missing Antalya service examples ${path}`);
+  const content = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  for (const district of ['Aksu', 'Muratpaşa', 'Kepez', 'Konyaaltı', 'Döşemealtı']) {
+    assert(content.includes(district), `Missing district ${district} on ${path}`);
+  }
+  assert(!/Serik|şehirler ?arası|şehir dışı|ticari yük|ambar nakliye/i.test(content), `Non-local promotion ${path}`);
+  assert(content.includes('href="tel:+905415413289"'), `Missing call link ${path}`);
+  assert(content.includes('query_place_id=ChIJm-pmYLuRwxQRROKa0Tmex7Q'), `Missing Maps listing ${path}`);
+  assert(content.includes('id="teklif"') && content.includes('<form'), `Missing local quote form ${path}`);
+  const heading = content.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1];
+  assert(heading && !localHeadings.has(heading), `Missing or repeated local heading ${path}`);
+  localHeadings.add(heading);
   assert(!/dört ilçede/i.test(html), `Outdated four-district restriction ${path}`);
   assert(html.includes('hero-media'), `Missing moving photo background ${path}`);
   assert(!/yapay zek[âa]|temsili|temsilî|temsilidir|temsil eden/i.test(html), `Unexpected image-origin label ${path}`);

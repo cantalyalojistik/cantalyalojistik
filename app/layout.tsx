@@ -19,13 +19,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Antalya Evden Eve Nakliyat | Cantalya Nakliye & Lojistik',
+  title: 'Antalya Şehir İçi Nakliye ve Parça Eşya Taşıma | Cantalya',
   description:
-    'Antalya şehir içi ve şehirler arası profesyonel evden eve nakliyat. Asansörlü taşıma, parça eşya, ücretsiz keşif ve hızlı teklif. Aksu ve Serik dahil.',
+    'Antalya içinde evden eve nakliyat, asansörlü taşıma ve tek eşya nakliyesi. Ücretsiz ev keşfi veya fotoğrafla fiyat için Cantalya’yı 7/24 arayın.',
   openGraph: {
-    title: 'Antalya Evden Eve Nakliyat | Cantalya Nakliye & Lojistik',
+    title: 'Antalya Şehir İçi Nakliye ve Parça Eşya Taşıma | Cantalya',
     description:
-      'Şehir içi ve şehirler arası profesyonel evden eve nakliyat; Antalya genelinde parça eşya taşıma. Ücretsiz keşif ve ihtiyacınıza uygun teklif.',
+      'Antalya içinde evden eve nakliyat, asansörlü ev taşıma ve parça eşya için Cantalya’dan teklif alın.',
     type: 'website',
     locale: 'tr_TR',
     url: siteUrl,
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Antalya Evden Eve Nakliyat | Cantalya Nakliye & Lojistik',
+    title: 'Antalya Şehir İçi Nakliye ve Parça Eşya Taşıma | Cantalya',
     description:
-      'Antalya şehir içi ve şehirler arası evden eve nakliyat, parça eşya taşıma. Ücretsiz keşif, asansörlü taşıma ve hızlı teklif.',
+      'Antalya içinde tek eşyadan evinizin tamamına kadar taşıma, ücretsiz keşif ve fotoğrafla teklif.',
     images: [`${siteUrl}/images/ambalajli-ev-esyalari-large.webp`],
   },
   robots: {
@@ -62,16 +62,18 @@ export default function RootLayout({
   return (
     <html lang="tr">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {process.env.NODE_ENV === 'production' && <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-18420736857"
-          strategy="afterInteractive"
-        />}
         {process.env.NODE_ENV === 'production' && <Script id="google-ads-tag" strategy="afterInteractive">
           {`
-            window.dataLayer = window.dataLayer || [];
-            window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
-            window.gtag('js', new Date());
-            window.gtag('config', 'AW-18420736857');
+            if (['cantalyalojistik.com', 'www.cantalyalojistik.com'].includes(location.hostname)) {
+              window.dataLayer = window.dataLayer || [];
+              window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+              window.gtag('js', new Date());
+              window.gtag('config', 'AW-18420736857');
+              const tag = document.createElement('script');
+              tag.async = true;
+              tag.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18420736857';
+              document.head.appendChild(tag);
+            }
           `}
         </Script>}
         <GoogleAdsConversionTracker />

@@ -427,3 +427,47 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The local service pages keep both contact paths visible before the form. */
+.local-hero {
+  isolation: isolate;
+  position: relative;
+  background: #071b2b;
+  color: #fff;
+}
+
+.local-hero .hero-media {
+  position: absolute;
+  inset: 0 0 0 40%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.local-hero .hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #071b2b 0%, rgb(7 27 43 / 86%) 14%, transparent 62%),
+    linear-gradient(0deg, rgb(7 27 43 / 25%), transparent);
+}
+
+.local-intro {
+  max-width: 600px;
+  padding-block: clamp(3rem, 5vw, 5.25rem);
+}
+.local-intro h1 { font-size: clamp(2.25rem, 4.55vw, 4rem); line-height: 1.06; }
+
+@media (max-width: 1023px) {
+  .local-hero .hero-media { inset: 0; }
+  .local-hero .hero-media::after {
+    background: linear-gradient(90deg, rgb(4 22 36 / 96%), rgb(4 22 36 / 76%) 63%, rgb(4 22 36 / 20%));
+  }
+}
+@media (max-width: 639px) {
+  .local-intro { padding-block: 1.8rem 1.6rem; }
+  .local-intro h1 { font-size: clamp(2.05rem, 9.3vw, 2.65rem); }
+  .local-hero .hero-media::after {
+    background: linear-gradient(165deg, rgb(4 22 36 / 69%), rgb(4 22 36 / 86%) 57%, #071b2b 100%);
+  }
+  #teklif :is(input, select, textarea, button) { scroll-margin-block: 100px; }
+}
