@@ -125,7 +125,7 @@ const faqs = [
   {
     question: 'Antalya’da hangi bölgelerde hizmet veriyorsunuz?',
     answer:
-      'Konyaaltı, Muratpaşa, Kepez, Döşemealtı ve Aksu’da şehir içi nakliye için bize ulaşabilirsiniz. Alım ve teslim mahallelerini paylaşın, güzergâhı ve müsaitliği kontrol edelim.',
+      'Konyaaltı, Muratpaşa, Kepez, Döşemealtı ve Aksu’nun yanı sıra Kemer, Serik ve Manavgat’a da taşıma yapıyoruz. Alım ve teslim mahallelerini paylaşın, güzergâhı ve müsaitliği kontrol edelim.',
   },
   {
     question: 'Bugün eşya taşıtabilir miyim?',
@@ -149,7 +149,7 @@ const structuredData = {
     'Antalya içinde evden eve nakliyat, asansörlü ev taşıma ve tek parça eşya taşıma hizmetleri.',
   telephone: '+90 541 541 32 89',
   hasMap: mapsUrl,
-  areaServed: districts.map(({ name }) => ({
+  areaServed: [...districts.map(({ name }) => name), 'Kemer', 'Serik', 'Manavgat'].map((name) => ({
     '@type': 'AdministrativeArea',
     name: `${name}, Antalya`,
   })),
@@ -325,7 +325,7 @@ export default function Home() {
               <h2 className="section-title">Antalya’da nereden nereye?</h2>
               <p className="section-copy">
                 Alım ve teslim mahallelerini söyleyin. Mesafeyi, araç girişini
-                ve iki binanın katlarını birlikte değerlendirelim.
+                ve iki binanın katlarını birlikte değerlendirelim. Kemer, Serik ve Manavgat’a da taşıma yapıyoruz.
               </p>
               <a
                 href="#teklif"
@@ -337,22 +337,19 @@ export default function Home() {
             </div>
             <div className="divide-y divide-slate-200 border-y border-slate-200">
               {districts.map(({ id, name, description }) => (
-                <details id={id} key={id} className="group scroll-mt-24">
-                  <summary className="flex min-h-15 cursor-pointer list-none items-center gap-3 py-4 text-lg font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
-                    <MapPin
-                      className="size-5 text-orange-600"
-                      aria-hidden="true"
-                    />
-                    {name}
-                    <ArrowRight
-                      className="ml-auto size-4 rotate-90 transition-transform group-open:-rotate-90"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <p className="pb-5 pl-8 text-sm leading-6 text-slate-600">
-                    {description}
-                  </p>
-                </details>
+                <a
+                  key={id}
+                  id={id}
+                  href={withBasePath(`/${id}-evden-eve-nakliyat`)}
+                  className="group flex scroll-mt-24 items-start gap-3 py-4 text-slate-950 hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-orange-500"
+                >
+                  <MapPin className="mt-1 size-5 shrink-0 text-orange-600" aria-hidden="true" />
+                  <span>
+                    <span className="text-lg font-semibold">{name} evden eve nakliyat</span>
+                    <span className="mt-1 block text-sm leading-6 text-slate-600">{description}</span>
+                  </span>
+                  <ArrowRight className="ml-auto mt-1.5 size-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </a>
               ))}
             </div>
           </div>

@@ -4,8 +4,9 @@ import { join } from 'node:path';
 
 const root = 'dist/client';
 const origin = 'https://cantalyalojistik.com';
-const previousRoutes = ['/', '/ambar-nakliye', '/antalya-nakliye', '/evden-eve-nakliyat', '/gizlilik', '/paletli-yuk-tasima', '/parca-esya-tasima', '/parsiyel-nakliye', '/sehirler-arasi-nakliye', '/ticari-yuk-tasima'];
-const newRoutes = ['/antalya-parca-esya-tasima', '/asansorlu-evden-eve-nakliyat'];
+const previousRoutes = ['/', '/evden-eve-nakliyat', '/antalya-parca-esya-tasima', '/asansorlu-evden-eve-nakliyat', '/gizlilik'];
+const newRoutes = ['/konyaalti-evden-eve-nakliyat', '/muratpasa-evden-eve-nakliyat', '/kepez-evden-eve-nakliyat', '/dosemealti-evden-eve-nakliyat', '/aksu-evden-eve-nakliyat'];
+const retiredRoutes = ['/parca-esya-tasima', '/paletli-yuk-tasima', '/parsiyel-nakliye', '/ambar-nakliye', '/sehirler-arasi-nakliye', '/antalya-nakliye', '/ticari-yuk-tasima'];
 // With trailingSlash: false, /service maps to service.html; /service/ is not an alias.
 const routeFile = (pathname) => join(root, pathname === '/' ? 'index.html' : `${pathname.replace(/^\//, '')}.html`);
 const markup = (html) => html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
@@ -100,6 +101,16 @@ const homeHtml = markup(readFileSync(routeFile('/'), 'utf8'));
 for (const anchor of ['hizmetler', 'diger-hizmetler', 'bolgeler', 'iletisim', 'teklif', 'sahadan']) {
   assert(homeHtml.includes(`id="${anchor}"`), `Missing homepage section ${anchor}`);
 }
+for (const path of retiredRoutes) {
+  assert(!existsSync(routeFile(path)) && !existsSync(join(root, path, 'index.html')), `Retired route present ${path}`);
+  assert(!sitemapUrls.includes(origin + path), `Retired sitemap entry ${path}`);
+}
+for (const path of newRoutes) {
+  assert(homeHtml.includes(`href="${path}"`), `Missing homepage district link ${path}`);
+  const district = markup(readFileSync(routeFile(path), 'utf8'));
+  assert(district.includes('href="tel:+905415413289"') && district.includes('https://wa.me/905415413289'), `Contact links missing ${path}`);
+}
+for (const area of ['Kemer', 'Serik', 'Manavgat']) assert(homeHtml.includes(area), `Missing service area ${area}`);
 const localHeadings = new Set();
 assert(!/<img\b[^>]*src="\/hero\.jpg"/.test(homeHtml), 'Do not reuse the old commercial-freight banner on the homepage');
 const homePreview = origin + '/images/cantalya-tanitim-large.webp';
@@ -127,7 +138,7 @@ for (const path of ['/', '/evden-eve-nakliyat', '/antalya-parca-esya-tasima', '/
   for (const district of ['Aksu', 'Muratpaşa', 'Kepez', 'Konyaaltı', 'Döşemealtı']) {
     assert(content.includes(district), `Missing district ${district} on ${path}`);
   }
-  assert(!/Serik|şehirler ?arası|şehir dışı|ticari yük|ambar nakliye/i.test(content), `Non-local promotion ${path}`);
+  assert(!/şehirler ?arası|şehir dışı|ticari yük|ambar nakliye/i.test(content), `Non-local promotion ${path}`);
   assert(content.includes('href="tel:+905415413289"'), `Missing call link ${path}`);
   assert(content.includes('query_place_id=ChIJm-pmYLuRwxQRROKa0Tmex7Q'), `Missing Maps listing ${path}`);
   assert(content.includes('id="teklif"') && content.includes('<form'), `Missing local quote form ${path}`);

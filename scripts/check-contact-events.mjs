@@ -29,14 +29,17 @@ class Link {
   getAttribute() { return this.href; }
 }
 let cleanup;
-runInNewContext(outputText, {
-  window: mockWindow, document: mockDocument, Element: Link, exports: tracking,
-  require(name) {
-    assert.equal(name, 'react');
-    return { useEffect: (init) => { cleanup = init(); } };
-  },
-});
-tracking.GoogleAdsConversionTracker();
+function mountTracker() {
+  runInNewContext(outputText, {
+    window: mockWindow, document: mockDocument, Element: Link, exports: tracking,
+    require(name) {
+      assert.equal(name, 'react');
+      return { useEffect: (init) => { cleanup = init(); } };
+    },
+  });
+  tracking.GoogleAdsConversionTracker();
+}
+mountTracker();
 const click = (href, service, defaultPrevented = false) => listener({
   target: new Link(href, service), defaultPrevented,
 });
@@ -80,4 +83,47 @@ assert.deepEqual(calls.map(([, event]) => event),
 assert(!/SECRET|currency|value|905415413289/.test(JSON.stringify(calls)));
 cleanup();
 assert.equal(listener, null);
-console.log('PASS: separate contact intents, one existing Ads contact signal, no ad conversion on draft, no PII or local reporting.');
+
+const districtPages = [
+  '/muratpasa-evden-eve-nakliyat',
+  '/konyaalti-evden-eve-nakliyat',
+  '/kepez-evden-eve-nakliyat',
+  '/dosemealti-evden-eve-nakliyat',
+  '/aksu-evden-eve-nakliyat',
+];
+for (const pathname of districtPages) {
+  for (const first of [phone, wa]) {
+    calls.length = 0;
+    storage.clear();
+    mockWindow.location.pathname = pathname;
+    mountTracker();
+    tracking.reportContactInteraction('whatsapp', 'quote', 'ev');
+    click(first);
+    click(first === phone ? wa : phone);
+    cleanup();
+
+    // A new document in the same tab must reuse the original session flag.
+    mockWindow.location.pathname = '/evden-eve-nakliyat';
+    mountTracker();
+    click(phone);
+    cleanup();
+    assert.deepEqual(calls.map(([, event]) => event), [
+      'quote_draft_request', first === phone ? 'phone_click' : 'whatsapp_click',
+      'conversion', first === phone ? 'whatsapp_click' : 'phone_click', 'phone_click',
+    ], pathname);
+    assert.equal(calls[2][2].send_to, 'AW-18420736857/-kbvCIOJu-scENnG2M9E');
+    for (const index of [0, 1, 3]) {
+      assert.equal(calls[index][2].landing_service, 'ev', pathname);
+      assert.equal(calls[index][2].contact_service, 'ev', pathname);
+    }
+  }
+}
+calls.length = 0;
+storage.clear();
+mockWindow.location.pathname = '/unknown-evden-eve-nakliyat';
+mountTracker();
+click(phone);
+assert.deepEqual(calls.map(([, event]) => event), ['phone_click']);
+assert.equal(calls[0][2].landing_service, 'other');
+cleanup();
+console.log('PASS: five district pages, separate contact intents, one existing Ads contact signal per session, no ad conversion on draft, no PII or local reporting.');

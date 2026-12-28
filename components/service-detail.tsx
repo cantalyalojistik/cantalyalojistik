@@ -1,10 +1,11 @@
 import { Masthead } from '@/components/masthead';
 import { CustomerReviews } from '@/components/customer-reviews';
 import { FieldStories } from '@/components/field-stories';
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, MapPin, MessageCircle, Phone, Route, Truck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, MapPin, MessageCircle, Phone, Truck } from 'lucide-react';
 
 import { LocalQuote } from '@/components/local-quote';
 import { buttonVariants } from '@/components/ui/button';
+import { districts } from '@/lib/districts';
 import type { ServicePage } from '@/lib/service-pages';
 import { siteUrl } from '@/lib/service-pages';
 import { withBasePath } from '@/lib/site';
@@ -16,7 +17,6 @@ const phoneInternational = '905415413289';
 
 export function ServiceDetail({ service }: { service: ServicePage }) {
   const pageUrl = `${siteUrl}/${service.slug}`;
-  const offersIntercity = !service.localDistricts;
   const quoteType = service.slug === 'antalya-parca-esya-tasima' ? 'parca'
     : service.slug === 'asansorlu-evden-eve-nakliyat' ? 'asansor' : 'ev';
   const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Cantalya%20Nakliye%20%26%20Lojistik&query_place_id=ChIJm-pmYLuRwxQRROKa0Tmex7Q';
@@ -32,16 +32,15 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
       '@type': 'Service',
       name: service.metaTitle.split('|')[0].trim(),
       description: service.description,
-      areaServed: offersIntercity
-        ? { '@type': 'Country', name: 'Türkiye' }
-        : [
+      areaServed: [
             { '@type': 'AdministrativeArea', name: 'Antalya' },
-            ...service.localDistricts!.map((district) => ({ '@type': 'AdministrativeArea', name: `${district}, Antalya` })),
+            ...service.localDistricts.map((district) => ({ '@type': 'AdministrativeArea', name: `${district}, Antalya` })),
           ],
       provider: {
-        '@type': 'LocalBusiness',
+        '@type': 'MovingCompany',
+        '@id': `${siteUrl}/#business`,
         name: 'Cantalya Nakliye & Lojistik',
-        ...(service.localDistricts ? { '@type': 'MovingCompany', '@id': `${siteUrl}/#business`, hasMap: mapsUrl } : {}),
+        hasMap: mapsUrl,
         telephone: '+90 541 541 32 89',
         url: siteUrl,
       },
@@ -149,7 +148,6 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
       </section>
       )}
 
-      {service.localDistricts ? (
         <section id="teklif" aria-labelledby="teklif-basligi" className="scroll-mt-18 bg-white py-10 sm:scroll-mt-20 sm:py-16">
           <div className="site-shell grid gap-7 lg:grid-cols-[.9fr_1.1fr] lg:items-start lg:gap-16">
             <div className="lg:pt-5">
@@ -169,16 +167,6 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
             <LocalQuote initialService={quoteType} />
           </div>
         </section>
-      ) : (
-      <section className="border-b border-slate-200 bg-white">
-        <div className="site-shell grid gap-6 py-6 text-sm font-medium text-slate-600 sm:grid-cols-3">
-          <div className="trust-item"><MapPin className="size-5 text-orange-600" aria-hidden="true" />{offersIntercity ? 'Şehir içi ve şehirler arası hizmet' : 'Antalya geneli hizmet'}</div>
-          <div className="trust-item"><Route className="size-5 text-orange-600" aria-hidden="true" />{service.localDistricts ? 'İhtiyaca göre araç ve ekip' : 'Profesyonel rota planı'}</div>
-          <div className="trust-item"><CheckCircle2 className="size-5 text-orange-600" aria-hidden="true" />İhtiyaca uygun fiyat</div>
-        </div>
-      </section>
-
-      )}
 
       {photoKind && (
         <>
@@ -234,9 +222,11 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
               <p className="section-copy">Aynı mahalle içinde de ilçeler arasında da taşıma planlayabiliriz. İki binanın katlarını, asansör durumunu ve araç yanaşma mesafesini paylaşmanız yeterli.</p>
             </div>
             <ul className="grid grid-cols-2 gap-3" aria-label="Hizmet verilen Antalya ilçelerinden bazıları">
-              {service.localDistricts.map((district) => (
-                <li key={district} className="flex items-center gap-2 rounded-2xl border border-orange-200 bg-white px-3 py-5 text-sm font-semibold text-slate-900 sm:px-4 sm:text-base">
-                  <MapPin className="size-4 shrink-0 text-orange-600" aria-hidden="true" />{district}
+              {districts.map(({ slug, name }) => (
+                <li key={slug}>
+                  <a href={withBasePath(`/${slug}`)} className="flex items-center gap-2 rounded-2xl border border-orange-200 bg-white px-3 py-5 text-sm font-semibold text-slate-900 hover:border-orange-500 hover:text-orange-700 sm:px-4 sm:text-base">
+                    <MapPin className="size-4 shrink-0 text-orange-600" aria-hidden="true" />{name}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -295,7 +285,7 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
 
       <footer className={cn('border-t border-slate-200 bg-white py-10', service.localDistricts && 'pb-28 sm:pb-10')}>
         <div className="site-shell flex flex-col justify-between gap-5 text-sm text-slate-500 sm:flex-row sm:items-center">
-          <div><strong className="block text-base text-slate-900">Cantalya Nakliye &amp; Lojistik</strong><span>{offersIntercity ? 'Şehir içi ve şehirler arası nakliye ve taşımacılık' : 'Antalya genelinde ev ve parça eşya taşıma'}</span></div>
+          <div><strong className="block text-base text-slate-900">Cantalya Nakliye &amp; Lojistik</strong><span>Antalya genelinde ev ve parça eşya taşıma</span></div>
           <div className="flex flex-wrap gap-x-6 gap-y-2"><a className="hover:text-orange-600" href={`tel:+${phoneInternational}`}>{phoneDisplay}</a><a className="hover:text-orange-600" href={withBasePath('/#hizmetler')}>Tüm hizmetler</a><a className="hover:text-orange-600" href={withBasePath('/gizlilik')}>Gizlilik</a></div>
         </div>
       </footer>

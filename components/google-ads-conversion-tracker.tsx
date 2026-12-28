@@ -18,6 +18,11 @@ let reportedInDocument = false;
 type Service = 'ev' | 'parca' | 'asansor';
 const services = new Map<string, Service>([
   ['/evden-eve-nakliyat', 'ev'],
+  ['/muratpasa-evden-eve-nakliyat', 'ev'],
+  ['/konyaalti-evden-eve-nakliyat', 'ev'],
+  ['/kepez-evden-eve-nakliyat', 'ev'],
+  ['/dosemealti-evden-eve-nakliyat', 'ev'],
+  ['/aksu-evden-eve-nakliyat', 'ev'],
   ['/antalya-parca-esya-tasima', 'parca'],
   ['/asansorlu-evden-eve-nakliyat', 'asansor'],
 ]);
