@@ -42,7 +42,7 @@ function checkMedia(src, route) {
 function checkPageMedia(content, route) {
   for (const [tag] of content.matchAll(/<[a-z][\w-]*\b[^>]*\sdata-video(?=[\s=/>])[^>]*>/gi)) {
     const src = attribute(tag, 'data-video');
-    assert(/^<button\b/i.test(tag) && /^\/filmler\/[^/?#]+\.mp4$/i.test(src), 'Invalid video button on ' + route + ': ' + src);
+    assert(/^<button\b/i.test(tag) && /^\/filmler\/[^/?#]+\.mp4(?:\?v=\d+)?$/i.test(src), 'Invalid video button on ' + route + ': ' + src);
     checkMedia(src, route);
     videos.add(src);
   }
@@ -104,9 +104,9 @@ const localHeadings = new Set();
 assert(!/<img\b[^>]*src="\/hero\.jpg"/.test(homeHtml), 'Do not reuse the old commercial-freight banner on the homepage');
 const homePreview = origin + '/images/cantalya-tanitim-large.webp';
 const lead = homeHtml.split('id="sahadan"')[0];
-assert(lead.includes('data-video="/filmler/cantalya-tanitim.mp4"'), 'Missing main film');
+assert(lead.includes('data-video="/filmler/cantalya-tanitim.mp4?v=2"'), 'Missing updated main film');
 assert(lead.includes('src="/images/cantalya-tanitim-large.webp"'), 'Missing main film cover');
-assert(readFileSync('dist/client/altyazi/cantalya-tanitim.vtt', 'utf8').startsWith('WEBVTT'), 'Missing film captions');
+assert(!existsSync(join(root, 'altyazi/cantalya-tanitim.vtt')), 'Obsolete top captions still published');
 const homeMeta = homeHtml.match(/<meta\b[^>]*>/gi) ?? [];
 for (const [key, value] of [['property', 'og:image'], ['name', 'twitter:image']]) {
   const tag = homeMeta.find((tag) => attribute(tag, key) === value);

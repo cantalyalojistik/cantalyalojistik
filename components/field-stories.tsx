@@ -72,7 +72,10 @@ const stories: Story[] = [
   },
 ];
 const featuredStories = [introduction, ...stories];
-const filmUrl = (name: string) => withBasePath('/filmler/' + name + '.mp4');
+const filmUrl = (name: string) =>
+  withBasePath(
+    `/filmler/${name}.mp4${name === introduction.film ? '?v=2' : ''}`,
+  );
 const poster = (name: string) => {
   if (name === introduction.film)
     return withBasePath('/images/cantalya-tanitim-small.webp');
@@ -82,25 +85,18 @@ const poster = (name: string) => {
 };
 
 function FilmPlayer({ film, title }: { film: string; title: string }) {
-  const attributes = {
-    src: filmUrl(film),
-    poster: poster(film),
-    controls: true,
-    playsInline: true,
-    autoPlay: true,
-    'aria-label': title,
-    'aria-describedby': 'story-caption',
-  };
-  if (film !== introduction.film) return <video {...attributes} muted />;
   return (
-    <video {...attributes}>
-      <track
-        kind="captions"
-        src={withBasePath('/altyazi/cantalya-tanitim.vtt')}
-        srcLang="tr"
-        label="Türkçe"
-      />
-    </video>
+    // oxlint-disable-next-line jsx-a11y/media-has-caption -- No speech. The linked description covers the visuals and instrumental soundtrack.
+    <video
+      src={filmUrl(film)}
+      poster={poster(film)}
+      controls
+      playsInline
+      autoPlay
+      muted={film !== introduction.film}
+      aria-label={title}
+      aria-describedby="story-caption"
+    />
   );
 }
 
@@ -169,7 +165,16 @@ function Viewer({
             />
           )}
         </div>
-        <p id="story-caption">{item.caption}</p>
+        <p id="story-caption">
+          {item.caption}
+          {isIntroduction && (
+            <span className="sr-only">
+              {' '}
+              Filmde konuşma yok. Görüntülere ıslık melodili, hareketli bir
+              müzik eşlik ediyor.
+            </span>
+          )}
+        </p>
         <div className="viewer-row">
           <button
             type="button"
